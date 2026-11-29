@@ -1,3 +1,7 @@
+## 0.1.59-beta004 / UI 1.4.32 — 2026-11-29
+
+- Update the Home Assistant Marketplace icon for light and dark themes.
+
 ## Repository audit maintenance — 2026-10-17
 
 - Include the HERO regression in the required NikaS quality gate; reject incomplete or unsuccessful job results.
