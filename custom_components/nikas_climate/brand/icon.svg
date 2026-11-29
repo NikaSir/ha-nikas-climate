@@ -1,11 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="NikaS Climate">
-  <rect x="36" y="58" width="184" height="84" rx="18" fill="none" stroke="#1E242B" stroke-width="8"/>
-  <path d="M55 85h146" stroke="#1E242B" stroke-width="5"/>
-  <rect x="58" y="112" width="140" height="16" rx="7" fill="none" stroke="#1E242B" stroke-width="5"/>
-  <circle cx="190" cy="77" r="5" fill="#009DDC"/>
-  <path d="M66 167c7-16 25-16 32 0M112 167c7-16 25-16 32 0M158 167c7-16 25-16 32 0" fill="none" stroke="#009DDC" stroke-width="7" stroke-linecap="round"/>
-  <path d="m82 199-10-13h20zm46 0-10-13h20zm46 0-10-13h20z" fill="#009DDC"/>
-  <g stroke="#009DDC" stroke-width="6" stroke-linecap="round">
-    <path d="M128 183v44M109 194l38 22M109 216l38-22"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 24 24">
+<rect x="0" y="0" width="24" height="24" rx="5.4" fill="#0C78BC"/>
+<rect x="4.6" y="5.8" width="14.8" height="7.6" rx="1.7" fill="none" stroke="#FFFFFF" stroke-width="1.55"/><path d="M7.7 10.4h8.6M10 16l-1.4 2.5m3.8-2.5v3m2.4-3 1.4 2.5" fill="none" stroke="#A9E8FF" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
