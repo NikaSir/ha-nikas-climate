@@ -1,7 +1,7 @@
 {
   "standard": "NikaS specialized panel UI",
   "standard_version": "2.2",
-  "integration_version": "0.1.59-beta003",
+  "integration_version": "0.1.59-beta004",
   "ui_version": "1.4.32",
   "route": "/dashboard-climate-v1/home",
   "parent_route": "/home/overview",
