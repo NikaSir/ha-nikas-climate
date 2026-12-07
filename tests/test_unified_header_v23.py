@@ -6,7 +6,8 @@ PANEL = (ROOT / "custom_components/nikas_climate/frontend/nikas-climate-panel.js
 
 
 def test_refresh_action_is_black_at_rest():
-    assert ".header-action#refresh{color:var(--primary-text-color)!important}" in PANEL
+    assert ".header-action#refresh{background:#ffffff;color:#000000}" in PANEL
+    assert ":host([dark]) .header-action#refresh:not(.refresh-ok):not(.refresh-error){color:#ffffff}" in PANEL
 
 
 def test_peer_selector_is_between_viewport_and_bottom_navigation():

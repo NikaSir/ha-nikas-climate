@@ -1,8 +1,8 @@
 {
   "standard": "NikaS specialized panel UI",
   "standard_version": "2.2",
-  "integration_version": "0.1.59-beta004",
-  "ui_version": "1.4.32",
+  "integration_version": "0.1.59-beta005",
+  "ui_version": "1.4.33",
   "route": "/dashboard-climate-v1/home",
   "parent_route": "/home/overview",
   "safe_return_route": "/home/overview",
@@ -111,10 +111,10 @@
     "diagnostics"
   ],
   "header_title_line_1": "Кондиционирование",
-  "header_title_line_2": "UI v1.4.32",
+  "header_title_line_2": "UI v1.4.33 / 0.1.59-beta005",
   "header_title_is_only_return_control": true,
   "header_refresh_button": true,
-  "header_refresh_contract": "NikaS 2.2 v1.1",
+  "header_refresh_contract": "NikaS 2.2 v1.3",
   "peer_device_status_lamps": true,
   "peer_device_status_lamp_source": "syncleo_channel_availability",
   "peer_device_status_lamp_colors": {
@@ -206,8 +206,8 @@
   "version": "2.2",
   "standard_path": "docs/NIKAS_SPECIALIZED_PANEL_UI_STANDARD.md",
   "navigation_contract_path": "docs/NIKAS_PANEL_NAVIGATION_CONTRACT.md",
-  "standard_sha256": "e150c4ce087635c0cbc25031a6ce1b8489ba0902da3745335af88457484963dc",
-  "navigation_contract_sha256": "04c81cb498de3bd9ac35b7e70ed8a90fa4376ed3a31bcedb1fe5cc3cb53e05a6",
+  "standard_sha256": "be66deb5712edbd6075cc09311fdcd94025434e26c7d1a996b22588bff5547d7",
+  "navigation_contract_sha256": "26269e700cffa7cc1b0a2f93ff6314ed3d366f988460168c312324511f282423",
   "header_navigation": {
     "contract_version": "1.3",
     "mode": "declared-parent",
@@ -218,7 +218,10 @@
     "version": "1.18",
     "status": "required",
     "path": "docs/NIKAS_HEADER_CONTRACT_1_18.md",
-    "refresh_idle_color": "var(--primary-text-color)",
+    "refresh_idle_color": {
+      "light": "#000000",
+      "dark": "#ffffff"
+    },
     "peer_selector_position": "between_work_viewport_and_bottom_navigation_when_present",
     "hero_reference": "S8 OMNI / Keenetic",
     "update_mode": "point-patch"

@@ -73,7 +73,7 @@ const sharedFont=font('-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,
      horizontalOverflow:Math.max(0,r.querySelector('.content').scrollWidth-r.querySelector('.viewport').clientWidth),
      viewBottom:r.querySelector('.viewport').getBoundingClientRect().bottom,
      summaryStatuses:[...r.querySelectorAll('.u154-status')].map(item=>({title:item.querySelector('span')?.textContent,value:item.querySelector('strong')?.textContent,iconColor:getComputedStyle(item.querySelector('ha-icon')).color,valueColor:getComputedStyle(item.querySelector('strong')).color})),
-     imageLoaded:photoImage.complete&&photoImage.naturalWidth>0,ui:r.querySelector('.header-title span').textContent,
+     imageLoaded:photoImage.complete&&photoImage.naturalWidth>0,ui:r.getElementById('header-version').textContent,
     };
    };
   });
