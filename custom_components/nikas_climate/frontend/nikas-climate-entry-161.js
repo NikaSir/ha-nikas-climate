@@ -1,7 +1,6 @@
 import "./nikas-climate-entry-160.js?v=1.4.23";
 
 const Panel = customElements.get("nikas-climate-panel");
-const UI161 = "1.4.32";
 
 if (Panel && !Panel.prototype.__ui161) {
   const previousRender = Panel.prototype.render;
@@ -10,8 +9,6 @@ if (Panel && !Panel.prototype.__ui161) {
   Panel.prototype.__installUi161 = function() {
     const root = this.shadowRoot;
     if (!root) return;
-    const version = root.querySelector?.(".header-title span");
-    if (version) version.textContent = `UI v${UI161}`;
     if (root.querySelector?.("style[data-nikas-ui161]")) return;
     if (typeof document === "undefined") return;
     const style = document.createElement("style");

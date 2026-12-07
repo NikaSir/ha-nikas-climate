@@ -4,6 +4,10 @@
 **Applies to:** HO-SC-8W, S8 OMNI, NikaS Climate, LIDER, Keenetic Hero 4G+ and Stark SolarPower  
 **Reference geometry:** S8 OMNI / Keenetic approved header composition
 
+The compatibility overlay below records the original six-panel decision. For the
+current title and refresh appearance, follow NikaS UI Standard v2.2 §2 and §11.1
+and Refresh Action Contract v1.3. The vertical shell order remains applicable.
+
 This contract is a narrow compatibility overlay for NikaS UI Standard v2.2 and
 Refresh Action Contract v1.1. Where those documents prescribe
 `var(--primary-color)` for the refresh glyph, this contract supersedes that

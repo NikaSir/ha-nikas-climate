@@ -8,6 +8,7 @@ from pathlib import Path
 from homeassistant.components import frontend, panel_custom
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.core import HomeAssistant
+from homeassistant.loader import IntegrationNotFound, async_get_integration
 
 from .const import DOMAIN, UI_VERSION, VERSION
 
@@ -58,6 +59,12 @@ async def async_register_panel(hass: HomeAssistant, entry_id: str) -> bool:
         )
         return False
 
+    try:
+        version = (await async_get_integration(hass, DOMAIN)).version
+        integration_version = str(version) if version is not None else None
+    except IntegrationNotFound:
+        integration_version = None
+
     await panel_custom.async_register_panel(
         hass=hass,
         frontend_url_path=PANEL_URL_PATH,
@@ -68,7 +75,7 @@ async def async_register_panel(hass: HomeAssistant, entry_id: str) -> bool:
         embed_iframe=False,
         require_admin=False,
         handle_safe_area=True,
-        config=PANEL_METADATA,
+        config={**PANEL_METADATA, "integration_version": integration_version},
     )
     domain_data[PANEL_ROUTE_OWNER] = entry_id
     return True

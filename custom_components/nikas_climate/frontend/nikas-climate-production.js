@@ -5,7 +5,7 @@
 
 /* source: nikas-climate-panel.js */
 (() => {
-const UI_VERSION = "1.2.0";
+const UI_VERSION = "1.4.33";
 const SAFE_RETURN_ROUTE = "/home/overview";
 const HISTORY_HOURS = 24;
 
@@ -47,6 +47,7 @@ class NikasClimatePanel extends HTMLElement {
 
   set hass(value) {
     this._hass = value;
+    this.toggleAttribute("dark", value?.themes?.darkMode === true);
     if (!this._rendered) {
       this.render();
       this._rendered = true;
@@ -56,7 +57,19 @@ class NikasClimatePanel extends HTMLElement {
     this.ensureRegistries();
   }
 
-  set panel(value) { this._panel = value; }
+  set panel(value) {
+    this._panel = value;
+    this.updateHeaderVersion();
+  }
+
+  updateHeaderVersion() {
+    const label = this.shadowRoot?.getElementById("header-version");
+    if (!label) return;
+    const installedVersion = this._panel?.config?.integration_version;
+    const integrationVersion = typeof installedVersion === "string" && installedVersion ? installedVersion : "—";
+    const text = `UI v${UI_VERSION} / ${integrationVersion}`;
+    if (label.textContent !== text) label.textContent = text;
+  }
 
   async ensureRegistries(force=false) {
     if (!this._hass?.callWS || this._registryLoading) return;
@@ -354,11 +367,20 @@ class NikasClimatePanel extends HTMLElement {
         :host{display:block;inline-size:100%;block-size:100%;min-inline-size:0;min-block-size:0;container-type:inline-size;container-name:nikas-panel;font-family:var(--paper-font-body1_-_font-family,Arial,sans-serif);color:var(--primary-text-color)}
         *{box-sizing:border-box} button{font:inherit}
         .shell{position:absolute;inset:0;display:grid;grid-template-rows:calc(60px + env(safe-area-inset-top)) minmax(0,1fr) 52px calc(64px + env(safe-area-inset-bottom));background:var(--primary-background-color);overflow:hidden}
-        .app-header{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:end;gap:8px;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:color-mix(in srgb,var(--primary-background-color) 97%,transparent);border-bottom:1px solid color-mix(in srgb,var(--divider-color) 70%,transparent);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}
+        .app-header{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;padding:env(safe-area-inset-top,0px) calc(12px + env(safe-area-inset-right,0px)) 0 calc(12px + env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--primary-background-color) 97%,transparent);border-bottom:1px solid color-mix(in srgb,var(--divider-color) 70%,transparent);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}
         .header-action{align-self:center;justify-self:center;width:44px;height:44px;border-radius:16px;border:1px solid color-mix(in srgb,var(--divider-color) 72%,transparent);background:var(--card-background-color);color:var(--primary-text-color);box-shadow:0 7px 20px rgba(23,45,76,.08);display:grid;place-items:center}.header-action ha-icon{--mdc-icon-size:25px}.header-action.refreshing ha-icon{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-        .header-title{align-self:center;justify-self:center;width:min(360px,100%);height:52px;padding:5px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--primary-color,#03a9d9) 24%,var(--divider-color,#dfe3e8));background:color-mix(in srgb,var(--primary-color,#03a9d9) 5%,var(--card-background-color,#fff));box-shadow:0 5px 16px rgba(23,45,76,.06);color:var(--primary-text-color);display:flex;flex-direction:column;justify-content:center;align-items:center}.header-title strong{font-size:23px;font-weight:800;line-height:1.05;white-space:nowrap}.header-title span{margin-top:2px;font-size:14px;font-weight:560;color:var(--secondary-text-color)}
+        .header-title{align-self:center;justify-self:center;width:min(360px,100%);height:52px;min-width:0;padding:5px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--primary-color,#03a9d9) 12%,var(--divider-color,#dfe3e8));background:color-mix(in srgb,var(--primary-color,#03a9d9) 3%,var(--card-background-color,#fff));box-shadow:0 5px 16px rgba(23,45,76,.06);color:var(--primary-text-color);display:grid;align-content:center;grid-template-columns:minmax(0,1fr);text-align:center;cursor:pointer}
+        .header-title strong{justify-self:center;font-size:22px;font-weight:700;line-height:1.05;white-space:nowrap}
+        .header-title small{margin-top:3px;font-size:clamp(11px,calc(2.27px + 2.73cqw),14px);font-weight:500;line-height:1.2;color:var(--secondary-text-color);white-space:nowrap}
+        .header-title:focus-visible{outline:2px solid var(--primary-color,#03a9d9);outline-offset:2px}
+        .header-title:active{background:color-mix(in srgb,var(--primary-color,#03a9d9) 13%,var(--card-background-color,#fff));border-color:color-mix(in srgb,var(--primary-color,#03a9d9) 42%,var(--divider-color,#dfe3e8));box-shadow:0 2px 7px rgba(23,45,76,.05)}
+        @container nikas-panel (max-width:429px){.header-title strong{transform:scaleX(.86)}}
+        @container nikas-panel (max-width:399px){.header-title strong{transform:scaleX(.76)}.header-title strong,.header-title small{letter-spacing:-.025em}}
+        @container nikas-panel (max-width:359px){.app-header{grid-template-columns:48px minmax(0,1fr) 48px}.header-title{width:100%;padding-inline:8px}.header-title strong{font-size:20px}}
         .peer-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 12px;border-top:1px solid color-mix(in srgb,var(--divider-color) 64%,transparent);background:color-mix(in srgb,var(--primary-background-color) 97%,transparent);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}.peer{height:40px;border-radius:16px;border:1px solid color-mix(in srgb,var(--divider-color) 72%,transparent);background:var(--card-background-color);color:var(--primary-text-color);display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:750}.peer.active{background:color-mix(in srgb,var(--primary-color) 9%,var(--card-background-color));border-color:color-mix(in srgb,var(--primary-color) 55%,var(--divider-color));color:var(--primary-color)}
-        .header-action#refresh{color:var(--primary-text-color)!important}
+        .header-action#refresh{background:#ffffff;color:#000000}
+        :host([dark]) .header-action#refresh{background:color-mix(in srgb,var(--card-background-color,#1c1c1c) 8%,#1c1c1c)}
+        :host([dark]) .header-action#refresh:not(.refresh-ok):not(.refresh-error){color:#ffffff}
         .peer-lamp{width:9px;height:9px;border-radius:50%;background:var(--disabled-text-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--disabled-text-color) 22%,transparent)}.peer-lamp.ok{background:var(--success-color,#43a047);box-shadow:0 0 0 3px color-mix(in srgb,var(--success-color,#43a047) 20%,transparent)}.peer-lamp.warn{background:var(--warning-color,#f6a623)}.peer-lamp.bad{background:var(--error-color,#db4437)}
         .viewport{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}.content{width:100%;max-width:1280px;margin:0 auto;padding:12px}
         .card{background:var(--card-background-color);border:1px solid color-mix(in srgb,var(--divider-color) 72%,transparent);border-radius:22px;padding:15px;box-shadow:0 6px 18px rgba(0,0,0,.04);margin-bottom:12px}.hero{background:linear-gradient(135deg,var(--card-background-color) 62%,color-mix(in srgb,var(--primary-color) 6%,var(--card-background-color)) 100%)}
@@ -376,7 +398,7 @@ class NikasClimatePanel extends HTMLElement {
       <div class="shell">
         <header class="app-header">
           <button class="header-action" id="menu" type="button" aria-label="Меню Home Assistant"><ha-icon icon="mdi:menu"></ha-icon></button>
-          <button class="header-title" id="back" type="button" aria-label="Перейти к главному обзору"><strong>Кондиционирование</strong><span>UI v${UI_VERSION}</span></button>
+          <button class="header-title" id="back" type="button" aria-label="Перейти к главному обзору"><strong>Кондиционирование</strong><small id="header-version"></small></button>
           <button class="header-action" id="refresh" type="button" aria-label="Обновить состояние кондиционера"><ha-icon icon="mdi:refresh"></ha-icon></button>
         </header>
         <main class="viewport"><div class="content"><section id="content"></section></div></main>
@@ -386,6 +408,7 @@ class NikasClimatePanel extends HTMLElement {
         </nav>
       </div>`;
     this.shadowRoot.getElementById("menu").onclick = () => this.dispatchEvent(new CustomEvent("hass-toggle-menu",{bubbles:true,composed:true}));
+    this.updateHeaderVersion();
     this.shadowRoot.getElementById("back").onclick = () => { history.pushState(null,"",SAFE_RETURN_ROUTE); window.dispatchEvent(new CustomEvent("location-changed")); };
     this.shadowRoot.getElementById("refresh").onclick = () => this.refreshSelected();
     this.shadowRoot.querySelectorAll(".bottom-nav button").forEach((b) => b.onclick = () => { this._tab=b.dataset.tab; this.shadowRoot.querySelector(".viewport").scrollTop=0; this.patch(); });
@@ -3916,7 +3939,7 @@ if (Panel && !Panel.prototype.__nikasUi154Patched) {
       .u154-band-secondary{min-height:84px}
       .u154-note{display:flex;align-items:center;gap:12px;margin:0 14px 24px;border:1px solid var(--divider-color);border-radius:18px;background:rgba(0,169,214,.08);padding:12px 14px;color:var(--secondary-text-color);font-size:11px;line-height:1.3}.u154-note ha-icon{--mdc-icon-size:26px;color:var(--primary-color);flex:0 0 auto}
       @media(max-width:520px){
-        .header-title strong{font-size:clamp(15px,4.3vw,22px)!important}.u154-summary-wrap{gap:14px;min-height:calc(100dvh - 208px)}.u154-summary{gap:9px!important}
+        .u154-summary-wrap{gap:14px;min-height:calc(100dvh - 208px)}.u154-summary{gap:9px!important}
         .u154-mode{padding-top:0;gap:6px;flex-direction:column}.u154-mode ha-icon{--mdc-icon-size:24px;flex:0 0 24px}.u154-mode strong{white-space:normal;overflow-wrap:anywhere;font-size:clamp(16px,4.5vw,23px)}.u154-mode span{font-size:16px}
         .u154-photo-wrap{height:clamp(64px,calc(100dvh - 625px),252px);border-radius:20px}
         .u154-metric{padding:12px 3px;gap:5px;flex-direction:column;text-align:center}.u154-metric ha-icon{--mdc-icon-size:21px}.u154-metric span{font-size:10px}.u154-metric strong{font-size:24px;margin-top:5px}
@@ -4535,9 +4558,9 @@ if (Panel && !Panel.prototype.__ui158) {
         .u154-metric span,.u154-status span,.u154-note,.u155-control-top small,.u136-control .u136-set span,.u136-control .u136-flap small,.u136-control .u136-feature small,.u144-pending,.u144-log,.history155 text{font-size:12px!important}
         .header-action#refresh{transition:transform .12s ease,color .18s ease,background .18s ease}
         .header-action#refresh:active{transform:scale(.90)}
-        .header-action#refresh.refreshing ha-icon{animation:spin .75s linear infinite!important}
-        .header-action#refresh.refresh-ok{color:#43a047;background:color-mix(in srgb,#43a047 12%,var(--card-background-color))}
-        .header-action#refresh.refresh-error{color:#e53935;background:color-mix(in srgb,#e53935 10%,var(--card-background-color))}
+        .header-action#refresh.refreshing ha-icon{animation:spin .9s linear infinite!important}
+        .header-action#refresh.refresh-ok{color:#43a047}
+        .header-action#refresh.refresh-error{color:#e53935}
         .u158-refresh-status,.u158-zoom-status{position:absolute;z-index:20;left:50%;transform:translateX(-50%) translateY(-6px);max-width:calc(100% - 24px);padding:8px 12px;border-radius:13px;background:var(--card-background-color);box-shadow:0 7px 22px rgba(23,45,76,.18);font-size:12px;font-weight:700;line-height:1.25;text-align:center;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
         .u158-refresh-status{top:calc(118px + env(safe-area-inset-top));color:#e53935;border:1px solid color-mix(in srgb,#e53935 34%,var(--divider-color))}
         .u158-zoom-status{bottom:calc(72px + env(safe-area-inset-bottom));color:var(--primary-text-color);border:1px solid var(--divider-color)}
@@ -4817,7 +4840,6 @@ if (Panel && !Panel.prototype.__ui160) {
 /* source: nikas-climate-entry-161.js */
 (() => {
 const Panel = customElements.get("nikas-climate-panel");
-const UI161 = "1.4.32";
 
 if (Panel && !Panel.prototype.__ui161) {
   const previousRender = Panel.prototype.render;
@@ -4826,8 +4848,6 @@ if (Panel && !Panel.prototype.__ui161) {
   Panel.prototype.__installUi161 = function() {
     const root = this.shadowRoot;
     if (!root) return;
-    const version = root.querySelector?.(".header-title span");
-    if (version) version.textContent = `UI v${UI161}`;
     if (root.querySelector?.("style[data-nikas-ui161]")) return;
     if (typeof document === "undefined") return;
     const style = document.createElement("style");
