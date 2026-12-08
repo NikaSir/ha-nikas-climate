@@ -4,8 +4,8 @@
 
 - `main` is the canonical source branch, and accepted changes reach it through reviewed pull requests after required checks pass.
 - The integration manifest is the version source of truth; panel metadata identifies the UI version.
-- At the 2026-09-14 audit baseline, this repository had no Git tags or GitHub Releases. The README documents installation as a custom HACS integration.
-- End-to-end acceptance that HACS exposes and installs the current `main` state was not performed by that audit. A merged commit is accepted source, not confirmed user delivery, until verification succeeds in the target Home Assistant installation.
+- As of 2026-12-08, `main` contains integration `0.1.59-beta005` with UI `1.4.33`. The [latest published GitHub prerelease](https://github.com/NikaSir/ha-nikas-climate/releases/tag/0.1.59-beta004) is `0.1.59-beta004` with UI `1.4.32`.
+- `0.1.59-beta005` is awaiting manual publication. Target Home Assistant installation and device acceptance are recorded separately for each published beta.
 
 ## Approved publication model
 
@@ -17,7 +17,7 @@ The approved target is **beta → user verification → stable**:
 4. Verify Syncleo loss and recovery, installed-bundle identity, command feedback, focus, gestures, scrolling and title navigation on the target devices.
 5. After acceptance, prepare the stable version in a reviewed PR, rerun its required checks, and publish a matching stable tag. Keep previous published releases immutable and available for rollback.
 
-The first approved beta has now been published; see the verified snapshot below. Automatic publication is not introduced by this documentation update.
+Release publication is manual. Use [GitHub Releases](https://github.com/NikaSir/ha-nikas-climate/releases) to identify available versions and the release notes for the selected beta.
 
 ## Rollback
 
@@ -25,7 +25,7 @@ Until the first stable release under the target model exists, rollback uses the 
 
 The repository-specific target above is an approved exception to the blanket no-Releases wording in the pinned [`NIKAS_SPECIALIZED_PANEL_UI_STANDARD.md`](NIKAS_SPECIALIZED_PANEL_UI_STANDARD.md). The pinned shared file remains unchanged until its central authority is reconciled; this policy records the approved release channel without claiming automatic publication is configured.
 
-## Verified beta delivery snapshot — 2026-09-14
+## First beta delivery snapshot — 2026-09-14
 
 - Published GitHub prerelease: [`0.1.59-b1`](https://github.com/NikaSir/ha-nikas-climate/releases/tag/0.1.59-b1).
 - Source commit: `af4577ea89f22474e9217e508b606ad9afb18005`.
@@ -37,7 +37,7 @@ The repository-specific target above is an approved exception to the blanket no-
 ## Beta acceptance in Home Assistant
 
 1. Open this custom Integration repository in HACS and enable beta/prerelease versions in its version selection.
-2. Confirm the selected version is `0.1.59-b1`, install it, and restart Home Assistant as required.
+2. Find the intended beta in [GitHub Releases](https://github.com/NikaSir/ha-nikas-climate/releases). Confirm that HACS shows the same version as the published tag, install it, and restart Home Assistant as required. If the intended beta is still awaiting publication, wait for the matching release before starting acceptance.
 3. Confirm the loaded integration version and panel UI version against the selected release; reopen the panel from a cold client/cache.
 4. Verify the fixed header and bottom menu, device selectors, black Refresh button and completion feedback, scrolling, pinch zoom and reset. Verify telemetry updates without a full panel redraw.
 5. Record the installed version, Home Assistant/HACS versions, device/client, checks performed and any errors. Do not mark acceptance complete without this evidence.
