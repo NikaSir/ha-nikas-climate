@@ -1,6 +1,6 @@
 # NikaS Climate
 
-> Beta candidate: **0.1.59-beta002** / UI **1.4.31**. Unified header with a black refresh icon in the light theme (theme-aware in dark mode). Device selection is above the bottom navigation. Device control behavior is unchanged. Publication is manual as a GitHub pre-release; this notice does not confirm publication.
+> В `main` принят кандидат **0.1.59-beta005** с UI **1.4.33**. Последний опубликованный предрелиз — [0.1.59-beta004](https://github.com/NikaSir/ha-nikas-climate/releases/tag/0.1.59-beta004) с UI **1.4.32**. Публикация кандидата выполняется вручную по [порядку выпуска](docs/RELEASES.md).
 
 Автономная специализированная панель Home Assistant для локального управления кондиционерами NikaS.
 
@@ -65,13 +65,13 @@
 
 - Domain: `nikas_climate`
 - Integration: `NikaS Climate`
-- Version: `0.1.58`
-- UI: `v1.4.29`
+- Версия интеграции в `main` указана в [манифесте](custom_components/nikas_climate/manifest.json).
+- Версия панели в `main` указана в [метаданных UI](.nikas-ui-standard.json).
 - Route: `/dashboard-climate-v1/home`
 
 ## Установка
 
-Добавить репозиторий в HACS как пользовательскую интеграцию, установить `NikaS Climate`, перезапустить Home Assistant и добавить интеграцию через **Настройки → Устройства и службы**.
+Добавить репозиторий в HACS как пользовательскую интеграцию, установить `NikaS Climate`, перезапустить Home Assistant и добавить интеграцию через **Настройки → Устройства и службы**. Для установки опубликованной беты следовать [порядку приёмки](docs/RELEASES.md#beta-acceptance-in-home-assistant).
 
 ## Источник управления
 
