@@ -1,0 +1,136 @@
+{
+  "schema": "nikas-branch-archive-v1",
+  "repository": "NikaSir/ha-nikas-climate",
+  "created_date": "2026-12-20",
+  "group": "B",
+  "archive_branch": "archive/group-b-2026-12-20",
+  "warning": "Архив исходных Git-коммитов. Не сливать с main. Не удалять без независимого git bundle.",
+  "branches": [
+    {
+      "name": "codex/beta-unified-header-20260914",
+      "sha": "bea826458074beda7ecb44bfcd5ead47aa609b3d",
+      "merged_pr": 28,
+      "squash_merge_sha": "af4577ea89f22474e9217e508b606ad9afb18005"
+    },
+    {
+      "name": "codex/climate-desktop-host-boundary",
+      "sha": "9d625920c424f7ac5f76886797b849c0746b9db0",
+      "merged_pr": 19,
+      "squash_merge_sha": "d8c18f52210b1a234a841afa1891c45cdfba5e1e"
+    },
+    {
+      "name": "codex/climate-photo-fill-status-color",
+      "sha": "b6d78acfb525387a37a5f1710f27ed3f8f47878a",
+      "merged_pr": 21,
+      "squash_merge_sha": "4150da1f429c0b76ecf83201c459ec28697477a0"
+    },
+    {
+      "name": "codex/climate-summary-fit-119",
+      "sha": "5c24460d5a822b26b0eb715f1ff562b543e9a15b",
+      "merged_pr": 12,
+      "squash_merge_sha": "d4591b88f9c7cb45bf3a5c7b037092801633a001"
+    },
+    {
+      "name": "codex/climate-ui-1.4.18",
+      "sha": "f25bd4d4c84693c7433e585a261056b861aadb19",
+      "merged_pr": 10,
+      "squash_merge_sha": "f3769ef99e92fa683b7edceb7d597ecb385ea82a"
+    },
+    {
+      "name": "codex/fix-climate-viewport-refresh",
+      "sha": "50793f6854fe50a0583525f15918946e47b0e193",
+      "merged_pr": 6,
+      "squash_merge_sha": "0d0a8e7d38a9e1ce4ad0cc0726cb1026124b69f2"
+    },
+    {
+      "name": "codex/fleet-maintenance-20260914",
+      "sha": "6e52ad976c42146e241159a72b9a52b860a67167",
+      "merged_pr": 22,
+      "squash_merge_sha": "34e9bfadcc8fa47bb9298be784d86c280740d1ef"
+    },
+    {
+      "name": "codex/hierarchical-title-navigation",
+      "sha": "30bc3524b50f862622511c48955eed71d8b091bd",
+      "merged_pr": 20,
+      "squash_merge_sha": "824b95fd129a953c6d6de8f7a12efd83911c2961"
+    },
+    {
+      "name": "codex/main-protection-ci",
+      "sha": "722226daa2ccbc738778babc2cc059f79e4932e6",
+      "merged_pr": 4,
+      "squash_merge_sha": "f7eaecc5ec30c4c9c220bdcb1d63e2be587c7b58"
+    },
+    {
+      "name": "codex/restore-license-after-ui-157",
+      "sha": "0a6f60d662527b481e2abcd8b87f666c8551803f",
+      "merged_pr": 7,
+      "squash_merge_sha": "7829cc0ee82d020a68e48e39089b5169472abbf1"
+    },
+    {
+      "name": "codex/restore-strict-hacs-license-check",
+      "sha": "a4a48babf64db020f39d007df902dbe5a751c629",
+      "merged_pr": 8,
+      "squash_merge_sha": "d80380d7f59032fa4ce67901dbc848cb1ad06f88"
+    },
+    {
+      "name": "codex/unified-header-v23-20260914",
+      "sha": "52c05e73905174e7b342ef9f5c5cac51b25413e1",
+      "merged_pr": 27,
+      "squash_merge_sha": "d57d05aaf763d1771e6c19cb12bc3fd82d0ee8e9"
+    },
+    {
+      "name": "fix/a07-production-ci-alignment",
+      "sha": "369828e8c63123d580461e51963e0125ef45ddf9",
+      "merged_pr": 9,
+      "squash_merge_sha": "ecc7d9857df017e664c74230de47fbb6651ba244"
+    },
+    {
+      "name": "fix/a11-truthful-climate-status",
+      "sha": "339e2bae076a3605b1ce407d5ad0ad43ae0e288b",
+      "merged_pr": 11,
+      "squash_merge_sha": "d121b3aa71990b8a025b340486c57dbace0a2719"
+    },
+    {
+      "name": "fix/a12-stable-dom",
+      "sha": "78802fc00b25260b05d368b6210cfeccaa13c216",
+      "merged_pr": 13,
+      "squash_merge_sha": "a87ffd0fa24d3edaedccfc4d0ab3ea5a19c2e6d2"
+    },
+    {
+      "name": "fix/canonical-plaque-corner",
+      "sha": "345def70b8605193a3a6fc8102c871afa7262b79",
+      "merged_pr": 17,
+      "squash_merge_sha": "10e81fe202fac53bc1cf2625f678a303e5c4d3f1"
+    },
+    {
+      "name": "fix/connection-plaque-release",
+      "sha": "157762b10b8d9e090eecf47bac82efbd384d6a89",
+      "merged_pr": 15,
+      "squash_merge_sha": "e5d360931dcb36f04bbc939ad48ee9f4d5db2077"
+    },
+    {
+      "name": "fix/connection-unknown-indicator",
+      "sha": "519ae671270a1f5d4c1bc0c69750cb6f4849b51d",
+      "merged_pr": 14,
+      "squash_merge_sha": "b5fae6ce16b905d1e9c1d42d98d49324ece40772"
+    },
+    {
+      "name": "fix/release-browser-gate",
+      "sha": "8f21bb3cab9b00ca3381005384a563667f55311d",
+      "merged_pr": 16,
+      "squash_merge_sha": "0d214be49bc313b1fb2057c59e07bf33cd674a5c"
+    },
+    {
+      "name": "fix/restore-syncleo-connection-indication",
+      "sha": "69c2b8a3736969303ee2c3e0e273614b1dd1ad94",
+      "merged_pr": 18,
+      "squash_merge_sha": "8ed775d4cf9bd8a90fcecbeea63ea018f419fa7d"
+    },
+    {
+      "name": "codex/add-mit-license",
+      "sha": "0824d6c408eb0ce569122ee2a224296677344fc3",
+      "merged_pr": 5,
+      "squash_merge_sha": "d876eb56ccf0db2166168a9380b5fbf0fc4946f3"
+    }
+  ]
+}
