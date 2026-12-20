@@ -103,6 +103,7 @@ jobs:
           name: nikas-climate-geometry
           path: ${{ runner.temp }}/nikas-climate-geometry
           if-no-files-found: ignore
+          retention-days: 7
 
       - name: Reject tracked credentials and private keys
         shell: bash
